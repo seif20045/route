@@ -6,97 +6,167 @@ public class Main {
 
         Scanner input = new Scanner(System.in);
 
-        int pin = 1234, attempts = 0, userPin, choice;
+        String[] names = new String[5];
+        int[][] grades = new int[5][3];
 
-        double balance = 2500.75, deposit;
+        String[] subjects = {"Java", "Database", "Math"};
 
+        for (int i = 0; i < 5; i++) {
 
-        while (attempts < 3) {
-            System.out.print("Enter your PIN:");
-            userPin = input.nextInt();
-            if (userPin == pin) {
-                System.out.println("Login successful");
-                break;
-            } else {
-                attempts++;
-                System.out.println("Wrong PIN");
+            System.out.print("Enter student name: ");
+            names[i] = input.nextLine();
+
+            System.out.println("Enter grades for " + names[i]);
+
+            for (int j = 0; j < 3; j++) {
+
+                do {
+                    System.out.print(subjects[j] + ": ");
+                    grades[i][j] = input.nextInt();
+
+                    if (grades[i][j] < 0 || grades[i][j] > 100) {
+                        System.out.println("Invalid grade.");
+                    }
+
+                } while (grades[i][j] < 0 || grades[i][j] > 100);
             }
 
+            input.nextLine();
         }
-        if (attempts >= 3) {
-            System.out.println("Your account has been locked.");
-        } else {
 
-            do {
+        int choice;
 
-                System.out.println("\n========= ATM =========");
-                System.out.println("1. Check Balance");
-                System.out.println("2. Deposit");
-                System.out.println("3. Withdraw");
-                System.out.println("4. Show Account Status");
-                System.out.println("5. Exit");
-                System.out.println("=======================");
+        do {
 
-                System.out.print("Enter your choice: ");
-                choice = input.nextInt();
+            System.out.println("===== Student Grade Management =====");
+            System.out.println("1. Show All Students names");
+            System.out.println("2. Show all Students grades in each subject");
+            System.out.println("3. Search Student by name");
+            System.out.println("4. Count Passed Students");
+            System.out.println("5. Show Subject Average and Highest Grade");
+            System.out.println("0. Exit");
+            System.out.println("====================================");
 
-                switch (choice) {
-                    case 1:
-                        System.out.println("Your balance is: " + balance);
-                        break;
+            System.out.print("Enter your choice: ");
+            choice = input.nextInt();
+            input.nextLine();
 
-                    case 2:
-                        System.out.println("Enter deposit :");
-                        deposit = input.nextDouble();
-                        if (deposit > 0) {
-                            balance += deposit;
-                            System.out.println("Deposit successful!");
-                            System.out.println("New balance: " + balance);
-                        } else {
-                            System.out.println("Invalid amount.");
+            switch (choice) {
+
+                case 1:
+
+                    System.out.println("\nAll Students:");
+
+                    for (int i = 0; i < 5; i++) {
+                        System.out.println(names[i]);
+                    }
+
+                    break;
+
+                case 2:
+
+                    System.out.println("\nStudents Grades:");
+
+                    for (int i = 0; i < 5; i++) {
+
+                        System.out.println("\nStudent: " + names[i]);
+
+                        for (int j = 0; j < 3; j++) {
+                            System.out.println(subjects[j] + ": " + grades[i][j]);
                         }
-                        break;
+                    }
 
-                    case 3:
-                        System.out.print("Enter withdraw amount: ");
-                        double withdraw = input.nextDouble();
+                    break;
 
-                        if (withdraw > 0 && withdraw <= balance) {
-                            balance -= withdraw;
-                            System.out.println("Withdraw successful!");
-                            System.out.println("New balance: " + balance);
-                        } else if (withdraw > balance) {
-                            System.out.println("Insufficient balance.");
-                        } else {
-                            System.out.println("Invalid amount.");
+                case 3:
+
+                    System.out.print("Enter student name to search: ");
+                    String searchName = input.nextLine();
+
+                    boolean found = false;
+
+                    for (int i = 0; i < 5; i++) {
+
+                        if (names[i].equalsIgnoreCase(searchName)) {
+
+                            System.out.println("Student Found: " + names[i]);
+
+                            for (int j = 0; j < 3; j++) {
+                                System.out.println(subjects[j] + ": " + grades[i][j]);
+                            }
+
+                            found = true;
+                            break;
                         }
-                        break;
+                    }
 
-                    case 4:
-                        if (balance >= 5000) {
-                            System.out.println("VIP Customer");
-                        } else if (balance >= 1000) {
-                            System.out.println("Regular Customer");
+                    if (!found) {
+                        System.out.println("Student not found.");
+                    }
 
-                        } else {
-                            System.out.println("Low Balance");
+                    break;
+
+                case 4:
+
+                    int passedStudents = 0;
+
+                    for (int i = 0; i < 5; i++) {
+
+                        double average = 0;
+
+                        for (int j = 0; j < 3; j++) {
+                            average += grades[i][j];
                         }
-                        break;
 
+                        average /= 3;
 
-                    case 5:
-                        System.out.println("Thank you for using our ATM");
-                        break;
+                        if (average >= 50) {
+                            passedStudents++;
+                        }
+                    }
 
-                    default:
-                        System.out.println("Invalid option.");
+                    System.out.println("Number of Passed Students: " + passedStudents);
 
-                }
-            } while (choice < 5);
+                    break;
 
-        }
+                case 5:
+
+                    for (int j = 0; j < 3; j++) {
+
+                        int total = 0;
+                        int highest = grades[0][j];
+
+                        for (int i = 0; i < 5; i++) {
+
+                            total += grades[i][j];
+
+                            if (grades[i][j] > highest) {
+                                highest = grades[i][j];
+                            }
+                        }
+
+                        double average = total / 5.0;
+
+                        System.out.println("\nSubject: " + subjects[j]);
+                        System.out.println("Average: " + average);
+                        System.out.println("Highest Grade: " + highest);
+                    }
+
+                    break;
+
+                case 0:
+
+                    System.out.println("Goodbye!");
+
+                    break;
+
+                default:
+
+                    System.out.println("Invalid option.");
+            }
+
+        } while (choice != 0);
+
         input.close();
-
     }
-
 }
