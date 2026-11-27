@@ -1,3 +1,4 @@
+
 import java.util.Scanner;
 
 public class Main {
@@ -6,167 +7,154 @@ public class Main {
 
         Scanner input = new Scanner(System.in);
 
-        String[] names = new String[5];
-        int[][] grades = new int[5][3];
+        char[][] seats = new char[5][6];
 
-        String[] subjects = {"Java", "Database", "Math"};
-
+        String[] movieNames = {
+                "Superman",
+                "Avatar",
+                "Minecraft",
+                "Inside Out",
+                "F1"
+        };
         for (int i = 0; i < 5; i++) {
-
-            System.out.print("Enter student name: ");
-            names[i] = input.nextLine();
-
-            System.out.println("Enter grades for " + names[i]);
-
-            for (int j = 0; j < 3; j++) {
-
-                do {
-                    System.out.print(subjects[j] + ": ");
-                    grades[i][j] = input.nextInt();
-
-                    if (grades[i][j] < 0 || grades[i][j] > 100) {
-                        System.out.println("Invalid grade.");
-                    }
-
-                } while (grades[i][j] < 0 || grades[i][j] > 100);
+            for (int j = 0; j < 6; j++) {
+                seats[i][j] = 'O';
             }
-
-            input.nextLine();
         }
 
         int choice;
 
         do {
 
-            System.out.println("===== Student Grade Management =====");
-            System.out.println("1. Show All Students names");
-            System.out.println("2. Show all Students grades in each subject");
-            System.out.println("3. Search Student by name");
-            System.out.println("4. Count Passed Students");
-            System.out.println("5. Show Subject Average and Highest Grade");
+            System.out.println("\n===== CINEMA TICKET BOOKING =====");
+            System.out.println("1. Display Seats");
+            System.out.println("2. Book Seat");
+            System.out.println("3. Cancel Booking");
+            System.out.println("4. Show All Movies");
+            System.out.println("5. Show Available and Booked Seats");
             System.out.println("0. Exit");
-            System.out.println("====================================");
+            System.out.println("=================================");
 
             System.out.print("Enter your choice: ");
             choice = input.nextInt();
-            input.nextLine();
 
             switch (choice) {
 
                 case 1:
-
-                    System.out.println("\nAll Students:");
-
-                    for (int i = 0; i < 5; i++) {
-                        System.out.println(names[i]);
-                    }
-
+                    displaySeats(seats);
                     break;
 
                 case 2:
-
-                    System.out.println("\nStudents Grades:");
-
-                    for (int i = 0; i < 5; i++) {
-
-                        System.out.println("\nStudent: " + names[i]);
-
-                        for (int j = 0; j < 3; j++) {
-                            System.out.println(subjects[j] + ": " + grades[i][j]);
-                        }
-                    }
-
+                    bookSeat(seats, input);
                     break;
 
                 case 3:
-
-                    System.out.print("Enter student name to search: ");
-                    String searchName = input.nextLine();
-
-                    boolean found = false;
-
-                    for (int i = 0; i < 5; i++) {
-
-                        if (names[i].equalsIgnoreCase(searchName)) {
-
-                            System.out.println("Student Found: " + names[i]);
-
-                            for (int j = 0; j < 3; j++) {
-                                System.out.println(subjects[j] + ": " + grades[i][j]);
-                            }
-
-                            found = true;
-                            break;
-                        }
-                    }
-
-                    if (!found) {
-                        System.out.println("Student not found.");
-                    }
-
+                    cancelBooking(seats, input);
                     break;
 
                 case 4:
-
-                    int passedStudents = 0;
-
-                    for (int i = 0; i < 5; i++) {
-
-                        double average = 0;
-
-                        for (int j = 0; j < 3; j++) {
-                            average += grades[i][j];
-                        }
-
-                        average /= 3;
-
-                        if (average >= 50) {
-                            passedStudents++;
-                        }
-                    }
-
-                    System.out.println("Number of Passed Students: " + passedStudents);
-
+                    showMovies(movieNames);
                     break;
 
                 case 5:
-
-                    for (int j = 0; j < 3; j++) {
-
-                        int total = 0;
-                        int highest = grades[0][j];
-
-                        for (int i = 0; i < 5; i++) {
-
-                            total += grades[i][j];
-
-                            if (grades[i][j] > highest) {
-                                highest = grades[i][j];
-                            }
-                        }
-
-                        double average = total / 5.0;
-
-                        System.out.println("\nSubject: " + subjects[j]);
-                        System.out.println("Average: " + average);
-                        System.out.println("Highest Grade: " + highest);
-                    }
-
+                    showSeatCount(seats);
                     break;
 
                 case 0:
-
-                    System.out.println("Goodbye!");
-
+                    System.out.println("Thank you for visiting our cinema!");
                     break;
 
                 default:
-
                     System.out.println("Invalid option.");
             }
 
         } while (choice != 0);
 
         input.close();
+    }
+
+    public static void displaySeats(char[][] seats) {
+
+        System.out.println("\nCinema Seats:");
+
+        for (int i = 0; i < seats.length; i++) {
+
+            for (int j = 0; j < seats[i].length; j++) {
+                System.out.print(seats[i][j] + " ");
+            }
+
+            System.out.println();
+        }
+    }
+
+    // Book Seat
+    public static void bookSeat(char[][] seats, Scanner input) {
+
+        System.out.print("Enter seat number (Example: 12): ");
+        int seatNumber = input.nextInt();
+
+        int row = seatNumber / 10;
+        int column = seatNumber % 10;
+
+        if (row < 1 || row > 5 || column < 1 || column > 6) {
+            System.out.println("Invalid Seat.");
+        }
+        else if (seats[row - 1][column - 1] == 'X') {
+            System.out.println("Seat already booked.");
+        }
+        else {
+            seats[row - 1][column - 1] = 'X';
+            System.out.println("Seat booked successfully!");
+        }
+    }
+
+    public static void cancelBooking(char[][] seats, Scanner input) {
+
+        System.out.print("Enter seat number to cancel (Example: 12): ");
+        int seatNumber = input.nextInt();
+
+        int row = seatNumber / 10;
+        int column = seatNumber % 10;
+
+        if (row < 1 || row > 5 || column < 1 || column > 6) {
+            System.out.println("Invalid Seat.");
+        }
+        else if (seats[row - 1][column - 1] == 'O') {
+            System.out.println("This seat is not booked.");
+        }
+        else {
+            seats[row - 1][column - 1] = 'O';
+            System.out.println("Booking cancelled successfully!");
+        }
+    }
+
+    public static void showMovies(String[] movieNames) {
+
+        System.out.println("\nAvailable Movies:");
+
+        for (int i = 0; i < movieNames.length; i++) {
+            System.out.println((i + 1) + ". " + movieNames[i]);
+        }
+    }
+    public static void showSeatCount(char[][] seats) {
+
+        int available = 0;
+        int booked = 0;
+
+        for (int i = 0; i < seats.length; i++) {
+
+            for (int j = 0; j < seats[i].length; j++) {
+
+                if (seats[i][j] == 'O') {
+                    available++;
+                }
+                else {
+                    booked++;
+                }
+            }
+        }
+
+        System.out.println("Available Seats: " + available);
+        System.out.println("Booked Seats: " + booked);
     }
 }
